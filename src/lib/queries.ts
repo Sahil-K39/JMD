@@ -85,6 +85,7 @@ export const ordersQuery = () =>
         (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
       );
     },
+    refetchInterval: 3000,
   });
 
 export const reservationsQuery = () =>
@@ -118,6 +119,7 @@ export const reservationsQuery = () =>
       }
       return Array.from(map.values());
     },
+    refetchInterval: 3000,
   });
 
 export const userRolesQuery = (userId: string | null) =>

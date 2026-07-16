@@ -138,8 +138,16 @@ function OrderPage() {
         },
       )
       .subscribe();
+
+    const interval = setInterval(() => {
+      if (!["completed", "cancelled"].includes(data.order.status)) {
+        lookup(data.order.customer_phone || phone);
+      }
+    }, 3000);
+
     return () => {
       supabase.removeChannel(channel);
+      clearInterval(interval);
     };
   }, [data?.order.id, data?.order.status]);
 
