@@ -9,8 +9,8 @@ import { formatDateTime, formatMoney } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Textarea } from "@/components/ui/textarea";
 import { ChefHat } from "lucide-react";
+import { getWhatsAppCustomerUpdateUrl } from "@/lib/whatsapp";
 
 const KITCHEN_NOTE_TEMPLATES = [
   "No onions",
@@ -313,10 +313,10 @@ function OrdersDashboard() {
       description: phone ? `Customer Mobile No: ${phone}` : undefined,
       action: phone
         ? {
-            label: "📲 Send SMS Confirmation",
+            label: "💬 WhatsApp Update",
             onClick: () => {
-              const body = encodeURIComponent(`🍽️ JMD Café: Great news! Your Order #${orderObj?.order_number || id} is confirmed and preparing in our kitchen! Track live status: ${window.location.origin}/track`);
-              window.open(`sms:${phone}?body=${body}`, "_blank");
+              const body = `🍽️ JMD Café: Great news! Your Order #${orderObj?.order_number || id} status is now: ${next.toUpperCase()}! Track live food status: ${window.location.origin}/track`;
+              window.open(getWhatsAppCustomerUpdateUrl(phone, body), "_blank");
             },
           }
         : undefined,
@@ -540,14 +540,14 @@ function OrdersDashboard() {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="border-primary/40 text-primary hover:bg-primary/10"
+                  className="border-green-600/40 text-green-600 hover:bg-green-600/10 font-medium"
                   onClick={() => {
-                    const body = encodeURIComponent(`🍽️ JMD Café: Your Order #${o.order_number} for ${formatMoney(o.total_cents)} status is currently: ${o.status.toUpperCase()}. Track food online: ${window.location.origin}/track`);
-                    window.open(`sms:${o.customer_phone}?body=${body}`, "_blank");
+                    const body = `🍽️ JMD Café: Hello! Your Order #${o.order_number} (${formatMoney(o.total_cents)}) status is: ${o.status.toUpperCase()}. Track live online: ${window.location.origin}/track`;
+                    window.open(getWhatsAppCustomerUpdateUrl(o.customer_phone, body), "_blank");
                   }}
-                  title={`Send SMS update to ${o.customer_phone}`}
+                  title={`Send WhatsApp update to ${o.customer_phone}`}
                 >
-                  📱 SMS Mobile No.
+                  💬 WhatsApp Update
                 </Button>
                 {!["completed", "cancelled"].includes(o.status) && (
                   <Button size="sm" variant="outline" onClick={() => cancel(o.id)}>

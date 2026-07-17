@@ -68,3 +68,13 @@ export function getWhatsAppExistingOrderUrl(
   ];
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
+
+export function getWhatsAppCustomerUpdateUrl(customerPhone: string, messageBody: string): string {
+  if (!customerPhone) return "";
+  let cleanPhone = customerPhone.replace(/\D/g, "");
+  if (cleanPhone.length === 10) {
+    cleanPhone = `91${cleanPhone}`;
+  }
+  return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(messageBody)}`;
+}
+

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { formatDateTime, formatMoney } from "@/lib/format";
-import { getWhatsAppExistingOrderUrl } from "@/lib/whatsapp";
+import { getWhatsAppExistingOrderUrl, getWhatsAppCustomerUpdateUrl } from "@/lib/whatsapp";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
@@ -133,7 +133,7 @@ function OrderPage() {
           const newOrder: any = payload.new;
           setData((d) => (d ? { ...d, order: { ...d.order, ...newOrder } } : d));
           toast.success(`🔔 Order #${newOrder.order_number} status updated to: ${newOrder.status.toUpperCase()}`, {
-            description: `Live SMS / WhatsApp tracking update sent to Mobile No: ${newOrder.customer_phone || data.order.customer_phone}`,
+            description: `Live WhatsApp tracking update sent to Mobile No: ${newOrder.customer_phone || data.order.customer_phone}`,
           });
         },
       )
@@ -328,7 +328,7 @@ function OrderPage() {
                   Order Confirmation on Mobile No: <span className="text-primary">{order.customer_phone}</span>
                 </h3>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  An automatic SMS / WhatsApp notification linking this order to your phone number has been scheduled.
+                  An automatic WhatsApp notification linking this order to your phone number has been scheduled.
                 </p>
               </div>
             </div>
@@ -336,13 +336,13 @@ function OrderPage() {
               <Button
                 size="sm"
                 variant="outline"
-                className="border-primary/40 bg-background font-semibold text-primary hover:bg-primary/10"
+                className="border-green-600/40 bg-background font-semibold text-green-600 hover:bg-green-600/10"
                 onClick={() => {
-                  const body = encodeURIComponent(`🍽️ JMD Café: Your Order #${order.order_number} for ${formatMoney(order.total_cents)} is confirmed! Status: ${order.status.toUpperCase()}. Track online: ${window.location.origin}/track`);
-                  window.open(`sms:${order.customer_phone}?body=${body}`, "_blank");
+                  const body = `🍽️ JMD Café: Hello! Your Order #${order.order_number} (${formatMoney(order.total_cents)}) is confirmed! Status: ${order.status.toUpperCase()}. Track live online: ${window.location.origin}/track`;
+                  window.open(getWhatsAppCustomerUpdateUrl(order.customer_phone, body), "_blank");
                 }}
               >
-                📱 Send SMS Confirmation
+                💬 WhatsApp Update to Mobile No.
               </Button>
               <Button
                 size="sm"
