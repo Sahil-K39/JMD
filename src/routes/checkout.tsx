@@ -214,8 +214,9 @@ function Checkout() {
         })),
       };
       try {
-        const localOrders = JSON.parse(localStorage.getItem("ddh_orders") || "[]");
+        let localOrders = JSON.parse(localStorage.getItem("ddh_orders") || "[]");
         localOrders.push(localOrder);
+        if (localOrders.length > 50) localOrders = localOrders.slice(-50);
         localStorage.setItem("ddh_orders", JSON.stringify(localOrders));
         localStorage.setItem(
           "ddh_customer_profile",

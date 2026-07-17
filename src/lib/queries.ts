@@ -73,6 +73,10 @@ export const ordersQuery = () =>
       if (typeof window !== "undefined") {
         try {
           localOrders = JSON.parse(localStorage.getItem("ddh_orders") || "[]");
+          if (localOrders.length > 50) {
+            localOrders = localOrders.slice(-50);
+            localStorage.setItem("ddh_orders", JSON.stringify(localOrders));
+          }
         } catch {
           localOrders = [];
         }
@@ -81,9 +85,9 @@ export const ordersQuery = () =>
       for (const o of [...localOrders, ...remoteOrders]) {
         if (o && o.id) map.set(o.id, o);
       }
-      return Array.from(map.values()).sort(
-        (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
-      );
+      return Array.from(map.values())
+        .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+        .slice(0, 200);
     },
     refetchInterval: 3000,
   });
@@ -109,6 +113,10 @@ export const reservationsQuery = () =>
       if (typeof window !== "undefined") {
         try {
           localRes = JSON.parse(localStorage.getItem("ddh_reservations") || "[]");
+          if (localRes.length > 50) {
+            localRes = localRes.slice(-50);
+            localStorage.setItem("ddh_reservations", JSON.stringify(localRes));
+          }
         } catch {
           localRes = [];
         }
@@ -117,7 +125,7 @@ export const reservationsQuery = () =>
       for (const r of [...localRes, ...remoteRes]) {
         if (r && r.id) map.set(r.id, r);
       }
-      return Array.from(map.values());
+      return Array.from(map.values()).slice(0, 200);
     },
     refetchInterval: 3000,
   });
