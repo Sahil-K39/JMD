@@ -49,7 +49,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col bg-background">
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/90 backdrop-blur-md shadow-sm transition-all">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-6">
-          <Link to="/" className="group flex items-center gap-2.5 font-display text-xl font-bold tracking-tight text-primary transition-transform hover:scale-105">
+          <Link to="/" className="group flex items-center gap-2.5 font-bangela text-2xl font-bold tracking-normal text-primary transition-transform hover:scale-105">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-amber-600 text-lg text-primary-foreground shadow-md">
               🍽️
             </span>
@@ -102,7 +102,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               </SheetTrigger>
               <SheetContent side="right" className="w-72">
                 <SheetHeader>
-                  <SheetTitle className="font-display text-xl font-bold text-primary">{settings?.name ?? "JMD Café"}</SheetTitle>
+                  <SheetTitle className="font-bangela text-2xl font-bold tracking-normal text-primary">{settings?.name ?? "JMD Café"}</SheetTitle>
                 </SheetHeader>
                 <nav className="mt-6 flex flex-col gap-1.5">
                   <Link
@@ -140,7 +140,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <footer className="border-t border-border/60 bg-gradient-to-b from-secondary/30 to-secondary/60">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4 md:px-6">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2 font-display text-xl font-bold text-primary">
+            <div className="flex items-center gap-2 font-bangela text-2xl font-bold tracking-normal text-primary">
               <span>🍽️</span> {settings?.name ?? "JMD Café"}
             </div>
             {settings?.tagline && (
