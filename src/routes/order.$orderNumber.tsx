@@ -62,16 +62,18 @@ function OrderPage() {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const lookup = async (p: string) => {
-    setLoading(true);
-    setNotFound(false);
+  const lookup = async (p: string, silent = false) => {
+    if (!silent) {
+      setLoading(true);
+      setNotFound(false);
+    }
     try {
       const { data: res, error } = await supabase.rpc("lookup_order", {
         _order_number: orderNumber,
         _phone: p,
       });
       if (!error && res) {
-        setLoading(false);
+        if (!silent) setLoading(false);
         setData(res as any);
         return;
       }
@@ -87,7 +89,7 @@ function OrderPage() {
           (!p || o.customer_phone.includes(p.trim()))
       );
       if (found) {
-        setLoading(false);
+        if (!silent) setLoading(false);
         setData({
           order: found,
           items: found.order_items || [],
@@ -97,8 +99,10 @@ function OrderPage() {
     } catch (e) {
       console.error(e);
     }
-    setLoading(false);
-    setNotFound(true);
+    if (!silent) {
+      setLoading(false);
+      setNotFound(true);
+    }
   };
 
   // Auto-lookup right after checkout (phone stored in sessionStorage optional).
@@ -141,9 +145,9 @@ function OrderPage() {
 
     const interval = setInterval(() => {
       if (!["completed", "cancelled"].includes(data.order.status)) {
-        lookup(data.order.customer_phone || phone);
+        lookup(data.order.customer_phone || phone, true);
       }
-    }, 3000);
+    }, 10000);
 
     return () => {
       supabase.removeChannel(channel);
