@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Plus, Pencil, Trash2 } from "lucide-react";
+import { Plus, Pencil, Trash2, Upload, Loader2, Image as ImageIcon } from "lucide-react";
 import { menuQuery } from "@/lib/queries";
 import { supabase } from "@/integrations/supabase/client";
 import { formatMoney } from "@/lib/format";
@@ -46,6 +46,34 @@ function MenuAdmin() {
 
   const [itemDraft, setItemDraft] = useState<ItemDraft | null>(null);
   const [catDraft, setCatDraft] = useState<CatDraft | null>(null);
+  const [uploadingImage, setUploadingImage] = useState(false);
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !itemDraft) return;
+
+    setUploadingImage(true);
+    try {
+      const fileExt = file.name.split(".").pop() || "jpg";
+      const fileName = `dish-${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${fileExt}`;
+      const { error: uploadError } = await supabase.storage
+        .from("menu-photos")
+        .upload(fileName, file, { cacheControl: "3600", upsert: true });
+
+      if (uploadError) throw uploadError;
+
+      const { data: urlData } = supabase.storage
+        .from("menu-photos")
+        .getPublicUrl(fileName);
+
+      setItemDraft({ ...itemDraft, image_url: urlData.publicUrl });
+      toast.success("Image uploaded successfully!");
+    } catch (err: any) {
+      toast.error(err.message || "Failed to upload image");
+    } finally {
+      setUploadingImage(false);
+    }
+  };
 
   const refresh = () => qc.invalidateQueries({ queryKey: ["menu_full"] });
 
@@ -212,9 +240,61 @@ function MenuAdmin() {
                     onChange={(e) => setItemDraft({ ...itemDraft, sort_order: parseInt(e.target.value || "0") })} />
                 </div>
               </div>
-              <div>
-                <Label>Image URL</Label>
-                <Input value={itemDraft.image_url} onChange={(e) => setItemDraft({ ...itemDraft, image_url: e.target.value })} placeholder="https://…" />
+              <div className="space-y-2">
+                <Label>Dish Image</Label>
+                <div className="flex items-center gap-4">
+                  {itemDraft.image_url ? (
+                    <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg border border-border bg-muted">
+                      <img src={itemDraft.image_url} alt="Preview" className="h-full w-full object-cover" />
+                    </div>
+                  ) : (
+                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg border border-dashed border-border bg-muted/50 text-muted-foreground">
+                      <ImageIcon className="h-6 w-6" />
+                    </div>
+                  )}
+                  <div className="flex-1 space-y-2">
+                    <div className="relative">
+                      <Input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImageUpload}
+                        disabled={uploadingImage}
+                        className="hidden"
+                        id="dish-image-upload"
+                      />
+                      <label htmlFor="dish-image-upload">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          disabled={uploadingImage}
+                          className="cursor-pointer w-full"
+                          asChild
+                        >
+                          <span>
+                            {uploadingImage ? (
+                              <>
+                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                Uploading...
+                              </>
+                            ) : (
+                              <>
+                                <Upload className="mr-2 h-4 w-4" />
+                                Upload Photo from Device
+                              </>
+                            )}
+                          </span>
+                        </Button>
+                      </label>
+                    </div>
+                    <Input
+                      value={itemDraft.image_url}
+                      onChange={(e) => setItemDraft({ ...itemDraft, image_url: e.target.value })}
+                      placeholder="Or paste external image URL (https://…)"
+                      className="text-xs"
+                    />
+                  </div>
+                </div>
               </div>
               <label className="flex items-center gap-2 text-sm">
                 <Switch checked={itemDraft.is_available} onCheckedChange={(v) => setItemDraft({ ...itemDraft, is_available: v })} />
