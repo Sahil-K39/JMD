@@ -57,22 +57,24 @@ function MenuPage() {
 
   return (
     <SiteLayout>
-      <section className="border-b border-border/60 bg-secondary/30">
-        <div className="mx-auto max-w-6xl px-4 py-10 md:px-6">
-          <h1 className="font-display text-4xl md:text-5xl">Our Menu</h1>
-          <p className="mt-2 text-muted-foreground">
-            Add items to your cart, then choose delivery or pickup at checkout.
+      <section className="border-b border-outline-variant bg-surface-container-low pt-8">
+        <div className="mx-auto max-w-[1280px] px-6 py-12 md:px-16">
+          <span className="text-secondary font-bold tracking-[0.1em] text-xs block mb-2 uppercase">Discover Taste</span>
+          <h1 className="font-display-md text-5xl md:text-6xl font-bold text-primary tracking-tight">Our Menu</h1>
+          <p className="mt-4 text-lg text-on-surface-variant max-w-xl">
+            Add items to your cart, then choose delivery or pickup at checkout. Each dish is crafted with passion.
           </p>
-          <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-center">
+          <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center">
             <Input
               placeholder="Search dishes…"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              className="max-w-sm bg-background"
+              className="max-w-sm bg-surface border-outline-variant focus-visible:ring-primary rounded-full px-6 h-12 shadow-sm"
             />
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 md:ml-4">
               <Button
                 variant={activeCat === "all" ? "default" : "outline"}
+                className={`rounded-full px-6 transition-all ${activeCat === "all" ? "bg-primary text-on-primary hover:bg-primary/90 shadow-md" : "border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary bg-transparent"}`}
                 size="sm"
                 onClick={() => setActiveCat("all")}
               >
@@ -82,6 +84,7 @@ function MenuPage() {
                 <Button
                   key={c.id}
                   variant={activeCat === c.id ? "default" : "outline"}
+                  className={`rounded-full px-6 transition-all ${activeCat === c.id ? "bg-primary text-on-primary hover:bg-primary/90 shadow-md" : "border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary bg-transparent"}`}
                   size="sm"
                   onClick={() => setActiveCat(c.id)}
                 >
@@ -93,30 +96,32 @@ function MenuPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-12 md:px-6">
+      <section className="mx-auto max-w-[1280px] px-6 py-16 md:px-16 bg-surface">
         {filtered.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-border p-12 text-center text-muted-foreground">
+          <div className="rounded-2xl border-2 border-dashed border-outline-variant p-16 text-center text-on-surface-variant glass-card">
             {data.items.length === 0
               ? "The menu is empty. Add items in the admin panel."
               : "No dishes match your search."}
           </div>
         ) : (
-          <div className="space-y-12">
+          <div className="space-y-16">
             {activeCategories
               .filter((c) => grouped.has(c.id))
               .map((cat) => (
-                <div key={cat.id}>
-                  <h2 className="font-display text-2xl md:text-3xl">{cat.name}</h2>
-                  {cat.description && (
-                    <p className="mt-1 text-sm text-muted-foreground">{cat.description}</p>
-                  )}
-                  <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div key={cat.id} className="fade-up-reveal visible">
+                  <div className="mb-8 border-b border-outline-variant pb-4">
+                    <h2 className="font-display-md text-3xl md:text-4xl font-bold text-on-surface">{cat.name}</h2>
+                    {cat.description && (
+                      <p className="mt-2 text-lg text-on-surface-variant max-w-2xl">{cat.description}</p>
+                    )}
+                  </div>
+                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {grouped.get(cat.id)!.map((it) => (
                       <article
                         key={it.id}
-                        className="group flex flex-col sm:flex-row overflow-hidden rounded-2xl border border-border/60 bg-card/90 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
+                        className="group flex flex-col sm:flex-row overflow-hidden rounded-2xl border border-outline-variant bg-surface-bright shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 glass-card"
                       >
-                        <div className="relative h-44 sm:h-auto sm:w-36 flex-shrink-0 overflow-hidden bg-muted">
+                        <div className="relative h-48 sm:h-auto sm:w-40 flex-shrink-0 overflow-hidden bg-surface-container">
                           <img
                             src={resolveItemImage(it, cat.name)}
                             alt={it.name}
@@ -127,36 +132,35 @@ function MenuPage() {
                             onError={(e) => {
                               e.currentTarget.src = "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80";
                             }}
-                            sizes="(min-width: 1024px) 144px, (min-width: 640px) 144px, 100vw"
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            sizes="(min-width: 1024px) 160px, (min-width: 640px) 160px, 100vw"
+                            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                           />
                           {it.is_featured && (
-                            <span className="absolute top-2 left-2 rounded-full bg-amber-500 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow">
-                              ⭐ Chef Special
+                            <span className="absolute top-3 left-3 rounded-full bg-primary-container px-3 py-1 text-xs font-bold text-on-primary-container shadow-md">
+                              Chef's Choice
                             </span>
                           )}
                         </div>
-                        <div className="flex flex-1 flex-col justify-between p-4.5">
+                        <div className="flex flex-1 flex-col justify-between p-6">
                           <div>
-                            <div className="flex items-baseline justify-between gap-2">
-                              <h3 className="font-display text-lg font-bold leading-tight text-foreground group-hover:text-primary transition-colors">{it.name}</h3>
-                              <span className="font-display text-base font-extrabold text-primary">
+                            <div className="flex items-baseline justify-between gap-3">
+                              <h3 className="font-display text-xl font-semibold leading-tight text-on-surface group-hover:text-primary transition-colors">{it.name}</h3>
+                              <span className="font-price-display text-lg font-medium text-secondary">
                                 {formatMoney(it.price_cents)}
                               </span>
                             </div>
                             {it.description && (
-                              <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                              <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-on-surface-variant">
                                 {it.description}
                               </p>
                             )}
                           </div>
-                          <div className="mt-4 flex items-center justify-between pt-2 border-t border-border/40">
-                            <span className="text-[11px] font-medium text-green-600 dark:text-green-400">
-                              ⚡ Fast Prep
+                          <div className="mt-6 flex items-center justify-between pt-4 border-t border-outline-variant/30">
+                            <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+                              Fast Prep
                             </span>
-                            <Button
-                              size="sm"
-                              className="rounded-xl px-4 font-semibold shadow-sm transition-all duration-200 hover:scale-105 active:scale-95"
+                            <button
+                              className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all shadow-sm hover:scale-105 active:scale-95"
                               onClick={() => {
                                 add({
                                   id: it.id,
@@ -167,8 +171,8 @@ function MenuPage() {
                                 toast.success(`Added ${it.name} to your tray! 🍽️`);
                               }}
                             >
-                              <Plus className="mr-1.5 h-4 w-4" /> Add
-                            </Button>
+                              <Plus className="h-5 w-5" />
+                            </button>
                           </div>
                         </div>
                       </article>

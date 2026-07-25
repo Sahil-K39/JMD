@@ -47,9 +47,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/90 backdrop-blur-md shadow-sm transition-all">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-6">
-          <Link to="/" className="group flex items-center gap-2.5 font-bangela text-2xl font-bold tracking-normal text-primary transition-transform hover:scale-105">
+      <header className="sticky top-0 z-50 flex h-20 w-full items-center justify-between border-b border-primary/20 bg-white/80 px-4 shadow-sm backdrop-blur-[25px] transition-all md:px-16 dark:bg-black/80">
+        <div className="flex items-center gap-2">
+          <Link to="/" className="group flex items-center gap-2.5 font-display-md text-2xl font-bold tracking-normal text-primary transition-transform hover:scale-105">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-amber-600 text-lg text-primary-foreground shadow-md">
               🍽️
             </span>
@@ -57,14 +57,15 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               {settings?.name ?? "JMD Café"}
             </span>
           </Link>
+        </div>
 
-          <nav className="hidden items-center gap-7 md:flex">
+          <nav className="hidden items-center gap-8 md:flex">
             {NAV.map((n) => (
               <Link
                 key={n.to}
                 to={n.to}
-                className="relative py-1 text-sm font-medium text-foreground/75 transition-all duration-200 hover:text-primary"
-                activeProps={{ className: "font-bold text-primary after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:rounded-full after:bg-primary" }}
+                className="font-body-md relative py-1 text-on-surface-variant transition-colors duration-300 hover:text-primary"
+                activeProps={{ className: "font-bold text-primary border-b-2 border-primary pb-1" }}
                 activeOptions={{ exact: n.to === "/" }}
               >
                 {n.label}
@@ -83,11 +84,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <Button
               variant="outline"
               size="icon"
-              className="relative h-10 w-10 rounded-full border-border/80 bg-background/80 shadow-sm transition-all hover:border-primary hover:bg-primary/5 active:scale-95"
+              className="magnetic-btn relative h-10 w-10 rounded-full border-2 border-primary/20 bg-background/80 shadow-sm transition-all hover:border-primary hover:bg-primary/5 active:scale-95"
               onClick={() => setCartOpen(true)}
               aria-label="Open cart"
             >
-              <ShoppingBag className="h-5 w-5 text-foreground/80" />
+              <ShoppingBag className="h-5 w-5 text-primary" />
               {totalItems > 0 && (
                 <Badge className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 animate-pulse items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-foreground shadow">
                   {totalItems}
@@ -132,16 +133,15 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               </SheetContent>
             </Sheet>
           </div>
-        </div>
       </header>
 
       <main className="flex-1">{children}</main>
 
-      <footer className="border-t border-border/60 bg-gradient-to-b from-secondary/30 to-secondary/60">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4 md:px-6">
-          <div className="md:col-span-2">
-            <div className="flex items-center gap-2 font-bangela text-2xl font-bold tracking-normal text-primary">
-              <span>🍽️</span> {settings?.name ?? "JMD Café"}
+      <footer className="relative w-full border-t border-outline-variant bg-surface-container-highest dark:bg-surface-container-lowest">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-12 px-4 py-16 md:flex-row md:items-center md:px-16">
+          <div className="max-w-sm">
+            <div className="mb-4 flex items-center gap-2 font-display-md text-3xl font-bold tracking-normal text-primary">
+              <span>🍽️</span> {settings?.name ?? "JMD Cafe"}
             </div>
             {settings?.tagline && (
               <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">{settings.tagline}</p>

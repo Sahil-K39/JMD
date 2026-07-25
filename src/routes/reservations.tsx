@@ -99,14 +99,19 @@ function Reservations() {
   if (success) {
     return (
       <SiteLayout>
-        <div className="mx-auto max-w-md px-4 py-20 text-center md:px-6">
-          <h1 className="font-display text-4xl">Thank you!</h1>
-          <p className="mt-3 text-muted-foreground">
-            Your reservation request has been received. We'll call you shortly to confirm.
-          </p>
-          <Button className="mt-6" onClick={() => setSuccess(false)}>
-            Make another
-          </Button>
+        <div className="mx-auto max-w-md px-6 py-24 text-center">
+          <div className="glass-card rounded-3xl p-10 fade-up-reveal visible">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 text-primary mx-auto mb-6">
+              <span className="text-4xl">✨</span>
+            </div>
+            <h1 className="font-display-md text-4xl text-on-surface font-bold">Thank You</h1>
+            <p className="mt-4 text-lg text-on-surface-variant">
+              Your reservation request has been received. We'll contact you shortly to confirm the details.
+            </p>
+            <Button className="mt-8 rounded-full px-8 font-bold shadow-md hover:scale-105 transition-all" onClick={() => setSuccess(false)}>
+              Make Another Request
+            </Button>
+          </div>
         </div>
       </SiteLayout>
     );
@@ -116,20 +121,21 @@ function Reservations() {
 
   return (
     <SiteLayout>
-      <section className="border-b border-border/60 bg-secondary/30">
-        <div className="mx-auto max-w-6xl px-4 py-10 md:px-6">
-          <h1 className="font-display text-4xl md:text-5xl">Reserve a Table</h1>
-          <p className="mt-2 max-w-xl text-muted-foreground">
-            Tell us when you'd like to visit and we'll confirm your reservation.
+      <section className="border-b border-outline-variant bg-surface-container-low pt-8">
+        <div className="mx-auto max-w-[1280px] px-6 py-12 md:px-16 text-center sm:text-left">
+          <span className="text-secondary font-bold tracking-[0.1em] text-xs block mb-2 uppercase">Experience</span>
+          <h1 className="font-display-md text-5xl md:text-6xl font-bold text-primary tracking-tight">Reserve a Table</h1>
+          <p className="mt-4 max-w-xl text-lg text-on-surface-variant mx-auto sm:mx-0">
+            Tell us when you'd like to visit and we'll ensure an unforgettable dining experience.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-2xl px-4 py-12 md:px-6">
-        <form onSubmit={submit} className="space-y-5 rounded-xl border border-border/60 bg-card p-6">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <Label htmlFor="date">Date</Label>
+      <div className="mx-auto max-w-3xl px-6 py-16 md:px-16 bg-surface">
+        <form onSubmit={submit} className="space-y-6 rounded-3xl border border-outline-variant glass-card p-8 md:p-12 shadow-xl fade-up-reveal visible">
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div className="space-y-2">
+              <Label htmlFor="date" className="text-on-surface font-semibold ml-1">Date</Label>
               <Input
                 id="date"
                 type="date"
@@ -137,20 +143,22 @@ function Reservations() {
                 required
                 value={form.date}
                 onChange={(e) => setForm({ ...form, date: e.target.value })}
+                className="bg-surface-bright border-outline-variant focus-visible:ring-primary rounded-xl h-12 px-4 shadow-sm"
               />
             </div>
-            <div>
-              <Label htmlFor="time">Time</Label>
+            <div className="space-y-2">
+              <Label htmlFor="time" className="text-on-surface font-semibold ml-1">Time</Label>
               <Input
                 id="time"
                 type="time"
                 required
                 value={form.time}
                 onChange={(e) => setForm({ ...form, time: e.target.value })}
+                className="bg-surface-bright border-outline-variant focus-visible:ring-primary rounded-xl h-12 px-4 shadow-sm"
               />
             </div>
-            <div>
-              <Label htmlFor="party">Party size</Label>
+            <div className="space-y-2">
+              <Label htmlFor="party" className="text-on-surface font-semibold ml-1">Party size</Label>
               <Input
                 id="party"
                 type="number"
@@ -159,49 +167,59 @@ function Reservations() {
                 required
                 value={form.party_size}
                 onChange={(e) => setForm({ ...form, party_size: Number(e.target.value) })}
+                className="bg-surface-bright border-outline-variant focus-visible:ring-primary rounded-xl h-12 px-4 shadow-sm"
               />
             </div>
-            <div>
-              <Label htmlFor="name">Name</Label>
+            <div className="space-y-2">
+              <Label htmlFor="name" className="text-on-surface font-semibold ml-1">Name</Label>
               <Input
                 id="name"
                 required
+                placeholder="Full Name"
                 value={form.customer_name}
                 onChange={(e) => setForm({ ...form, customer_name: e.target.value })}
+                className="bg-surface-bright border-outline-variant focus-visible:ring-primary rounded-xl h-12 px-4 shadow-sm"
               />
             </div>
-            <div>
-              <Label htmlFor="phone">Phone</Label>
+            <div className="space-y-2">
+              <Label htmlFor="phone" className="text-on-surface font-semibold ml-1">Phone</Label>
               <Input
                 id="phone"
                 type="tel"
                 required
+                placeholder="Phone Number"
                 value={form.customer_phone}
                 onChange={(e) => setForm({ ...form, customer_phone: e.target.value })}
+                className="bg-surface-bright border-outline-variant focus-visible:ring-primary rounded-xl h-12 px-4 shadow-sm"
               />
             </div>
-            <div>
-              <Label htmlFor="email">Email (optional)</Label>
+            <div className="space-y-2">
+              <Label htmlFor="email" className="text-on-surface font-semibold ml-1">Email (optional)</Label>
               <Input
                 id="email"
                 type="email"
+                placeholder="Email Address"
                 value={form.customer_email}
                 onChange={(e) => setForm({ ...form, customer_email: e.target.value })}
+                className="bg-surface-bright border-outline-variant focus-visible:ring-primary rounded-xl h-12 px-4 shadow-sm"
               />
             </div>
           </div>
-          <div>
-            <Label htmlFor="notes">Special requests (optional)</Label>
+          <div className="space-y-2 pt-2">
+            <Label htmlFor="notes" className="text-on-surface font-semibold ml-1">Special requests (optional)</Label>
             <Textarea
               id="notes"
               placeholder="Occasion, allergies, seating preference…"
               value={form.notes}
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
+              className="bg-surface-bright border-outline-variant focus-visible:ring-primary rounded-xl p-4 shadow-sm min-h-[120px] resize-none"
             />
           </div>
-          <Button size="lg" type="submit" className="w-full" disabled={submitting}>
-            {submitting ? "Sending…" : "Request Reservation"}
-          </Button>
+          <div className="pt-4">
+            <Button size="lg" type="submit" className="w-full rounded-full h-14 font-bold text-lg shadow-lg hover:shadow-xl transition-all hover:-translate-y-1" disabled={submitting}>
+              {submitting ? "Sending Request…" : "Request Reservation"}
+            </Button>
+          </div>
         </form>
       </div>
     </SiteLayout>

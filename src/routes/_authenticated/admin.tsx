@@ -55,14 +55,14 @@ function AdminLayout() {
   }
 
   return (
-    <div className="flex min-h-screen bg-background">
-      <aside className="hidden w-60 border-r border-border/60 bg-sidebar md:flex md:flex-col">
-        <div className="p-6">
-          <Link to="/" className="font-display text-lg font-semibold text-primary">
-            Admin
+    <div className="flex min-h-screen bg-surface-container">
+      <aside className="hidden w-64 border-r border-outline-variant bg-surface md:flex md:flex-col shadow-[4px_0_24px_rgba(0,0,0,0.02)] z-10">
+        <div className="p-6 border-b border-outline-variant/50">
+          <Link to="/" className="font-display text-2xl font-bold text-primary flex items-center gap-2">
+            <LayoutDashboard className="h-6 w-6" /> Admin
           </Link>
         </div>
-        <nav className="flex flex-1 flex-col gap-1 p-3">
+        <nav className="flex flex-1 flex-col gap-2 p-4">
           {NAV.map((n) => {
             const Icon = n.icon;
             return (
@@ -70,41 +70,43 @@ function AdminLayout() {
                 key={n.to}
                 to={n.to}
                 activeOptions={{ exact: (n as any).exact }}
-                activeProps={{ className: "bg-primary text-primary-foreground" }}
-                className="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium hover:bg-accent"
+                activeProps={{ className: "bg-primary-container/40 text-primary font-bold shadow-sm" }}
+                className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all"
               >
-                <Icon className="h-4 w-4" />
+                <Icon className="h-5 w-5" />
                 {n.label}
               </Link>
             );
           })}
         </nav>
-        <div className="p-3">
-          <Button variant="ghost" className="w-full justify-start" onClick={signOut}>
-            <LogOut className="mr-2 h-4 w-4" /> Sign out
+        <div className="p-4 border-t border-outline-variant/50">
+          <Button variant="ghost" className="w-full justify-start text-on-surface-variant hover:text-error hover:bg-error-container/20 rounded-xl py-6" onClick={signOut}>
+            <LogOut className="mr-3 h-5 w-5" /> Sign out
           </Button>
         </div>
       </aside>
 
-      <div className="flex-1">
-        <header className="flex items-center justify-between border-b border-border/60 bg-card px-4 py-3 md:hidden">
-          <Link to="/" className="font-display text-lg font-semibold text-primary">Admin</Link>
-          <Button variant="ghost" size="sm" onClick={signOut}>Sign out</Button>
+      <div className="flex-1 flex flex-col h-screen overflow-hidden">
+        <header className="flex items-center justify-between border-b border-outline-variant bg-surface px-6 py-4 md:hidden shadow-sm z-10">
+          <Link to="/" className="font-display text-xl font-bold text-primary flex items-center gap-2">
+            <LayoutDashboard className="h-5 w-5" /> Admin
+          </Link>
+          <Button variant="ghost" size="sm" onClick={signOut} className="text-on-surface-variant">Sign out</Button>
         </header>
-        <div className="flex gap-1 overflow-x-auto border-b border-border/60 bg-card px-2 md:hidden">
+        <div className="flex gap-2 overflow-x-auto border-b border-outline-variant bg-surface px-4 py-2 md:hidden shadow-sm z-10 scrollbar-hide">
           {NAV.map((n) => (
             <Link
               key={n.to}
               to={n.to}
               activeOptions={{ exact: (n as any).exact }}
-              activeProps={{ className: "border-primary text-primary" }}
-              className="border-b-2 border-transparent px-3 py-2 text-sm font-medium"
+              activeProps={{ className: "bg-primary-container/40 text-primary font-bold shadow-sm" }}
+              className="rounded-full px-4 py-2 text-sm font-medium text-on-surface-variant whitespace-nowrap transition-all"
             >
               {n.label}
             </Link>
           ))}
         </div>
-        <div className="p-4 md:p-8">
+        <div className="p-6 md:p-10 overflow-y-auto flex-1">
           <Outlet />
         </div>
       </div>

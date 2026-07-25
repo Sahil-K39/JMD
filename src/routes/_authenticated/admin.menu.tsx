@@ -133,17 +133,18 @@ function MenuAdmin() {
 
   return (
     <div className="space-y-10">
-      <section>
-        <div className="mb-4 flex items-center justify-between">
+      <section className="fade-up-reveal visible max-w-[1280px] mx-auto">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-outline-variant pb-6">
           <div>
-            <h1 className="font-display text-3xl">Menu</h1>
-            <p className="text-sm text-muted-foreground">Categories and items customers see.</p>
+            <h1 className="font-display-md text-4xl font-bold text-primary tracking-tight">Menu Manager</h1>
+            <p className="text-base text-on-surface-variant mt-1">Categories and items customers see.</p>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" onClick={() => setCatDraft({ name: "", description: "", sort_order: categories.length })}>
+            <Button variant="outline" className="rounded-full px-6 font-bold text-primary border-primary/40 hover:bg-primary/10" onClick={() => setCatDraft({ name: "", description: "", sort_order: categories.length })}>
               <Plus className="mr-1 h-4 w-4" /> Category
             </Button>
             <Button
+              className="rounded-full px-6 font-bold shadow-md hover:scale-105 transition-all"
               onClick={() => setItemDraft({ ...emptyItem, category_id: categories[0]?.id ?? "" })}
               disabled={categories.length === 0}
             >
@@ -152,7 +153,7 @@ function MenuAdmin() {
           </div>
         </div>
         {categories.length === 0 && (
-          <p className="rounded-lg border border-dashed border-border p-6 text-sm text-muted-foreground">
+          <p className="rounded-2xl border-2 border-dashed border-outline-variant p-12 text-center text-lg text-on-surface-variant glass-card">
             Start by creating a category (e.g. "Starters", "Mains").
           </p>
         )}
@@ -161,38 +162,40 @@ function MenuAdmin() {
       {categories.map((c: any) => {
         const catItems = items.filter((i: any) => i.category_id === c.id);
         return (
-          <section key={c.id}>
-            <header className="mb-3 flex items-center justify-between border-b border-border/60 pb-2">
+          <section key={c.id} className="fade-up-reveal visible max-w-[1280px] mx-auto mt-12">
+            <header className="mb-6 flex items-center justify-between border-b border-outline-variant pb-4">
               <div>
-                <h2 className="font-display text-xl">{c.name}</h2>
-                {c.description && <p className="text-xs text-muted-foreground">{c.description}</p>}
+                <h2 className="font-display-md text-3xl font-bold text-on-surface">{c.name}</h2>
+                {c.description && <p className="text-sm text-on-surface-variant mt-1">{c.description}</p>}
               </div>
-              <div className="flex gap-1">
-                <Button size="sm" variant="ghost" onClick={() => setCatDraft(c)}><Pencil className="h-4 w-4" /></Button>
-                <Button size="sm" variant="ghost" onClick={() => deleteCat(c.id)}><Trash2 className="h-4 w-4" /></Button>
+              <div className="flex gap-2">
+                <Button size="sm" variant="ghost" className="text-on-surface-variant hover:text-primary hover:bg-primary/10 rounded-full" onClick={() => setCatDraft(c)}><Pencil className="h-4 w-4" /></Button>
+                <Button size="sm" variant="ghost" className="text-on-surface-variant hover:text-error hover:bg-error-container/20 rounded-full" onClick={() => deleteCat(c.id)}><Trash2 className="h-4 w-4" /></Button>
               </div>
             </header>
             {catItems.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No items yet.</p>
+              <p className="text-base text-on-surface-variant italic">No items yet in this category.</p>
             ) : (
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {catItems.map((it: any) => (
-                  <article key={it.id} className="flex gap-3 rounded-lg border border-border/60 bg-card p-3">
+                  <article key={it.id} className="flex gap-4 glass-card rounded-2xl border border-outline-variant p-4 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
                     {it.image_url && (
-                      <img src={it.image_url} alt={it.name} className="h-20 w-20 rounded object-cover" />
+                      <img src={it.image_url} alt={it.name} className="h-24 w-24 rounded-xl object-cover shadow-sm bg-surface-container" />
                     )}
-                    <div className="flex-1">
-                      <div className="flex items-start justify-between">
-                        <div>
-                          <div className="font-medium">{it.name}</div>
-                          <div className="text-sm text-primary">{formatMoney(it.price_cents)}</div>
+                    <div className="flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <div className="font-bold text-on-surface text-lg leading-tight">{it.name}</div>
+                            <div className="font-price-display text-primary font-medium mt-1">{formatMoney(it.price_cents)}</div>
+                          </div>
+                          <Switch checked={it.is_available} onCheckedChange={(v) => toggleAvailable(it.id, v)} />
                         </div>
-                        <Switch checked={it.is_available} onCheckedChange={(v) => toggleAvailable(it.id, v)} />
+                        {it.description && <p className="mt-2 text-xs text-on-surface-variant line-clamp-2 leading-relaxed">{it.description}</p>}
                       </div>
-                      {it.description && <p className="mt-1 text-xs text-muted-foreground line-clamp-2">{it.description}</p>}
-                      <div className="mt-2 flex gap-1">
-                        <Button size="sm" variant="ghost" onClick={() => setItemDraft(it)}><Pencil className="h-3 w-3" /></Button>
-                        <Button size="sm" variant="ghost" onClick={() => deleteItem(it.id)}><Trash2 className="h-3 w-3" /></Button>
+                      <div className="mt-3 flex gap-2 justify-end border-t border-outline-variant/30 pt-3">
+                        <Button size="sm" variant="ghost" className="h-8 w-8 p-0 rounded-full text-on-surface-variant hover:text-primary hover:bg-primary/10" onClick={() => setItemDraft(it)}><Pencil className="h-4 w-4" /></Button>
+                        <Button size="sm" variant="ghost" className="h-8 w-8 p-0 rounded-full text-on-surface-variant hover:text-error hover:bg-error-container/20" onClick={() => deleteItem(it.id)}><Trash2 className="h-4 w-4" /></Button>
                       </div>
                     </div>
                   </article>

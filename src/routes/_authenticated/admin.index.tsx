@@ -73,9 +73,9 @@ function KitchenNotes({ orderId, initial }: { orderId: string; initial: string |
   };
 
   return (
-    <div className="mt-3 rounded-md border border-amber-300/60 bg-amber-50/70 p-3 dark:bg-amber-950/30">
-      <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-amber-900 dark:text-amber-200">
-        <ChefHat className="h-3.5 w-3.5" /> Kitchen notes
+    <div className="mt-4 rounded-xl border border-primary/20 bg-primary-container/10 p-4 shadow-sm">
+      <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-primary">
+        <ChefHat className="h-4 w-4" /> Kitchen notes
       </div>
       <div className="mb-2 flex flex-wrap gap-1.5">
         {KITCHEN_NOTE_TEMPLATES.map((t) => (
@@ -83,7 +83,7 @@ function KitchenNotes({ orderId, initial }: { orderId: string; initial: string |
             key={t}
             type="button"
             onClick={() => append(t)}
-            className="rounded-full border border-amber-300/70 bg-white px-2.5 py-1 text-xs font-medium text-amber-900 hover:bg-amber-100 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-100 dark:hover:bg-amber-900/50"
+            className="rounded-full border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-on-surface-variant hover:bg-primary-container/30 hover:text-primary hover:border-primary/50 transition-colors shadow-sm"
           >
             + {t}
           </button>
@@ -100,7 +100,7 @@ function KitchenNotes({ orderId, initial }: { orderId: string; initial: string |
         placeholder="e.g. extra spicy, no onion, allergy: peanuts…"
         maxLength={500}
         rows={2}
-        className="bg-background text-sm"
+        className="bg-surface-bright border-outline-variant focus-visible:ring-primary rounded-xl text-sm"
       />
       {dirty && (
         <div className="mt-2 flex justify-end">
@@ -391,12 +391,12 @@ function OrdersDashboard() {
   });
 
   return (
-    <div>
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div className="fade-up-reveal visible max-w-[1600px] mx-auto">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-outline-variant pb-6">
         <div>
-          <h1 className="font-display text-3xl">Orders</h1>
-          <p className="text-sm text-muted-foreground">
-            Live orders update automatically. {soundOn ? "Sound alerts on." : "Sound alerts off."}
+          <h1 className="font-display-md text-4xl font-bold text-primary tracking-tight">Live Orders</h1>
+          <p className="text-base text-on-surface-variant mt-1">
+            Real-time kitchen dashboard. {soundOn ? "🔊 Audio alerts ON." : "🔇 Audio alerts OFF."}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -427,25 +427,25 @@ function OrdersDashboard() {
       {isLoading ? (
         <p>Loading…</p>
       ) : filtered.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-border p-12 text-center text-muted-foreground">
+        <div className="rounded-2xl border-2 border-dashed border-outline-variant p-16 text-center text-on-surface-variant text-lg glass-card">
           No orders here.
         </div>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
           {filtered.map((o: any) => (
             <article
               key={o.id}
-              className={`rounded-xl border bg-card p-5 transition-shadow ${
+              className={`glass-card rounded-2xl border p-6 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${
                 flashIds.has(o.id)
-                  ? "border-primary/60 shadow-lg shadow-primary/20 ring-2 ring-primary/40"
-                  : "border-border/60"
+                  ? "border-primary/60 shadow-[0_0_20px_rgba(212,175,55,0.3)] ring-2 ring-primary/40"
+                  : "border-outline-variant"
               }`}
             >
               {(() => {
-                const meta = ORDER_TYPE_META[o.order_type] ?? { label: o.order_type, badge: "bg-muted text-foreground border-border", emoji: "🧾" };
+                const meta = ORDER_TYPE_META[o.order_type] ?? { label: o.order_type, badge: "bg-surface-container text-on-surface border-outline-variant", emoji: "🧾" };
                 return (
                   <>
-                    <div className={`-mx-5 -mt-5 mb-3 flex items-center justify-between gap-2 rounded-t-xl border-b px-5 py-2 text-sm font-semibold ${meta.badge}`}>
+                    <div className={`-mx-6 -mt-6 mb-4 flex items-center justify-between gap-2 rounded-t-2xl border-b px-6 py-3 text-sm font-bold ${meta.badge}`}>
                       <span className="flex items-center gap-2">
                         <span className="text-base">{meta.emoji}</span>
                         {meta.label}
@@ -468,27 +468,27 @@ function OrdersDashboard() {
                 );
               })()}
 
-              <div className="mt-3 text-sm">
-                <div className="font-medium">{o.customer_name}</div>
-                <div className="text-muted-foreground">
-                  <a href={`tel:${o.customer_phone}`} className="hover:text-primary">{o.customer_phone}</a>
+              <div className="mt-4 text-sm">
+                <div className="font-bold text-base text-on-surface">{o.customer_name}</div>
+                <div className="text-on-surface-variant font-medium">
+                  <a href={`tel:${o.customer_phone}`} className="hover:text-primary transition-colors">{o.customer_phone}</a>
                 </div>
                 {o.delivery_address && (
-                  <div className="mt-1 text-muted-foreground">{o.delivery_address}</div>
+                  <div className="mt-2 text-on-surface-variant bg-surface-container-low p-2 rounded-md border border-outline-variant/30">{o.delivery_address}</div>
                 )}
-                {o.notes && <div className="mt-1 italic text-muted-foreground">Note: {o.notes}</div>}
+                {o.notes && <div className="mt-2 italic text-secondary bg-secondary/10 p-2 rounded-md border border-secondary/20">Note: {o.notes}</div>}
               </div>
 
-              <ul className="mt-3 space-y-1 border-t border-border/60 pt-3 text-sm">
+              <ul className="mt-4 space-y-2 border-t border-outline-variant/50 pt-4 text-sm">
                 {(o.order_items ?? []).map((it: any) => (
-                  <li key={it.id} className="flex justify-between">
+                  <li key={it.id} className="flex justify-between text-on-surface font-medium">
                     <span>{it.quantity} × {it.item_name}</span>
-                    <span className="text-muted-foreground">{formatMoney(it.unit_price_cents * it.quantity)}</span>
+                    <span className="text-on-surface-variant">{formatMoney(it.unit_price_cents * it.quantity)}</span>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/80 bg-muted/40 p-3 dark:bg-muted/20">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-4">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Payment Received?</span>
                   {o.payment_status === "paid" ? (
@@ -532,16 +532,16 @@ function OrdersDashboard() {
               )}
 
 
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-6 flex flex-wrap gap-3 border-t border-outline-variant/50 pt-4">
                 {STATUS_ORDER[o.status] && (
-                  <Button size="sm" onClick={() => advance(o.id, o.status)}>
+                  <Button size="sm" className="rounded-full px-6 font-bold shadow-md hover:scale-105 transition-all" onClick={() => advance(o.id, o.status)}>
                     {STATUS_LABEL[o.status]}
                   </Button>
                 )}
                 <Button
                   size="sm"
                   variant="outline"
-                  className="border-green-600/40 text-green-600 hover:bg-green-600/10 font-medium"
+                  className="rounded-full border-green-600/40 text-green-600 hover:bg-green-600/10 font-bold shadow-sm hover:scale-105 transition-all"
                   onClick={() => {
                     const body = `🍽️ JMD Café: Hello! Your Order #${o.order_number} (${formatMoney(o.total_cents)}) status is: ${o.status.toUpperCase()}. Track live online: ${window.location.origin}/track`;
                     window.open(getWhatsAppCustomerUpdateUrl(o.customer_phone, body), "_blank");

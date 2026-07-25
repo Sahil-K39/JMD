@@ -145,33 +145,33 @@ function CustomerPortalPage() {
 
   return (
     <SiteLayout>
-      <div className="mx-auto max-w-4xl px-4 py-12 md:px-6">
-        <div className="mb-8 text-center sm:text-left">
-          <h1 className="font-display text-3xl font-bold sm:text-4xl">Customer Order Portal</h1>
-          <p className="mt-2 text-muted-foreground">
+      <div className="mx-auto max-w-[1280px] px-6 py-16 md:px-16">
+        <div className="mb-12 text-center sm:text-left">
+          <span className="text-secondary font-bold tracking-[0.1em] text-xs block mb-2 uppercase">Your Journey</span>
+          <h1 className="font-display-md text-4xl font-bold text-primary sm:text-5xl tracking-tight">Customer Portal</h1>
+          <p className="mt-4 text-lg text-on-surface-variant max-w-2xl">
             Log in with your email to track all your food orders, preparation status, and payment verifications in one place.
           </p>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-2 rounded-xl bg-muted/60 p-1">
-            <TabsTrigger value="portal" className="rounded-lg font-medium">
-              <User className="mr-2 h-4 w-4" /> My Account & Orders
+          <TabsList className="grid w-full grid-cols-2 rounded-2xl bg-surface-container-low p-2 h-auto">
+            <TabsTrigger value="portal" className="rounded-xl font-bold py-3 text-on-surface-variant data-[state=active]:bg-primary data-[state=active]:text-on-primary transition-all">
+              <User className="mr-2 h-5 w-5" /> My Account & Orders
             </TabsTrigger>
-            <TabsTrigger value="single" className="rounded-lg font-medium">
-              <Search className="mr-2 h-4 w-4" /> Track Single Order (#)
+            <TabsTrigger value="single" className="rounded-xl font-bold py-3 text-on-surface-variant data-[state=active]:bg-primary data-[state=active]:text-on-primary transition-all">
+              <Search className="mr-2 h-5 w-5" /> Track Single Order (#)
             </TabsTrigger>
           </TabsList>
 
-          {/* TAB 1: CUSTOMER PORTAL */}
-          <TabsContent value="portal" className="mt-6 space-y-6">
+          <TabsContent value="portal" className="mt-8 space-y-8">
             {!profile ? (
-              <div className="mx-auto max-w-md rounded-2xl border border-border/80 bg-card p-6 shadow-sm sm:p-8">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                  <User className="h-6 w-6" />
+              <div className="mx-auto max-w-md rounded-2xl border border-outline-variant glass-card p-8 sm:p-10 shadow-lg fade-up-reveal visible">
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary mx-auto sm:mx-0">
+                  <User className="h-8 w-8" />
                 </div>
-                <h2 className="mt-4 font-display text-2xl font-bold">Sign in to track orders</h2>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <h2 className="mt-6 font-display text-3xl font-bold text-on-surface text-center sm:text-left">Sign in to track orders</h2>
+                <p className="mt-2 text-base text-on-surface-variant text-center sm:text-left">
                   Enter the email address or phone number you used during checkout to view all your live and past food orders.
                 </p>
 
@@ -217,18 +217,18 @@ function CustomerPortalPage() {
                 </form>
               </div>
             ) : (
-              <div className="space-y-6">
+              <div className="space-y-8 fade-up-reveal visible">
                 {/* Profile Header */}
-                <div className="flex flex-col justify-between gap-4 rounded-2xl border border-primary/20 bg-gradient-to-r from-primary/10 via-primary/5 to-transparent p-5 sm:flex-row sm:items-center">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-xl font-bold text-primary-foreground shadow">
+                <div className="flex flex-col justify-between gap-6 rounded-2xl border border-outline-variant glass-card p-8 sm:flex-row sm:items-center shadow-lg">
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-2xl font-bold text-on-primary shadow-md">
                       {(profile.name || profile.email || "C")[0].toUpperCase()}
                     </div>
                     <div>
-                      <h2 className="font-display text-lg font-bold">
+                      <h2 className="font-display text-2xl font-bold text-on-surface">
                         {profile.name ? `Welcome back, ${profile.name}!` : "Welcome back!"}
                       </h2>
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                      <div className="flex flex-wrap items-center gap-2 text-sm text-on-surface-variant mt-1">
                         {profile.email && <span className="font-mono">{profile.email}</span>}
                         {profile.phone && <span>• 📞 {profile.phone}</span>}
                       </div>
@@ -401,10 +401,10 @@ function CustomerPortalPage() {
           </TabsContent>
 
           {/* TAB 2: SINGLE ORDER TRACKING (#) */}
-          <TabsContent value="single" className="mt-6">
-            <div className="mx-auto max-w-md rounded-2xl border border-border/80 bg-card p-6 shadow-sm sm:p-8">
-              <h2 className="font-display text-2xl font-bold">Look up single order</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
+          <TabsContent value="single" className="mt-8">
+            <div className="mx-auto max-w-md rounded-2xl border border-outline-variant glass-card p-8 sm:p-10 shadow-lg fade-up-reveal visible">
+              <h2 className="font-display text-3xl font-bold text-on-surface text-center sm:text-left">Look up order</h2>
+              <p className="mt-2 text-base text-on-surface-variant text-center sm:text-left">
                 Enter your exact order number and phone number to track any order instantly.
               </p>
               <form
